@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gerarchia compartments - OCI Cleaner Console</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#14766f">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button id="menuButton" class="menu-button" type="button" aria-label="Apri menu" aria-controls="appMenu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div>
+          <h1>Gerarchia compartments</h1>
+          <p id="runtimeStatus">Pagina dedicata</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="healthButton" class="ghost" type="button">Health</button>
+        <button id="openInventoryButton" class="ghost" type="button">Inventory</button>
+      </div>
+      <nav id="appMenu" class="app-menu" aria-label="Menu principale" hidden>
+        <button class="menu-item" type="button" data-href="/">Inventory</button>
+        <button class="menu-item" type="button" data-href="/#deletePlanSection">Delete plan</button>
+        <button class="menu-item active" type="button">Gerarchia compartments</button>
+        <button class="menu-item" type="button" data-href="/history.html">Storico cancellazioni</button>
+        <button class="menu-item" type="button" disabled>Reports</button>
+        <button class="menu-item" type="button" disabled>Settings</button>
+      </nav>
+    </header>
+
+    <main class="page-shell hierarchy-page">
+      <section class="hierarchy-layout">
+        <aside class="panel config-panel hierarchy-config">
+          <section class="stack-section">
+            <div class="panel-title">
+              <h2>Connessione</h2>
+              <span id="configBadge" class="badge">API key</span>
+            </div>
+
+            <div class="field-grid two">
+              <label>
+                <span>Auth</span>
+                <select id="auth" name="auth">
+                  <option value="api-key">API key</option>
+                  <option value="instance-principal">Instance principal</option>
+                  <option value="resource-principal">Resource principal</option>
+                </select>
+              </label>
+              <label>
+                <span>Region</span>
+                <select id="region" name="region">
+                  <option value="">Seleziona region</option>
+                </select>
+              </label>
+            </div>
+
+            <label>
+              <span>Profilo</span>
+              <input id="profile" name="profile" autocomplete="off" value="DEFAULT" list="profileOptions">
+              <datalist id="profileOptions"></datalist>
+            </label>
+
+            <label class="config-file-field">
+              <span>Config file</span>
+              <div class="browse-row">
+                <input id="configFile" name="configFile" autocomplete="off">
+                <button id="configBrowseButton" class="ghost" type="button">Browse</button>
+                <input id="configFilePicker" type="file" accept=".config,.ini,.txt" hidden>
+              </div>
+            </label>
+
+            <label>
+              <span>Root tenancy OCID</span>
+              <input id="rootCompartmentId" name="rootCompartmentId" autocomplete="off" spellcheck="false" placeholder="tenancy dal config file">
+            </label>
+
+            <div class="selected-compartment-box">
+              <span>Compartment selezionato</span>
+              <strong id="selectedCompartmentLabel">nessuno</strong>
+              <code id="selectedCompartmentId"></code>
+            </div>
+
+            <div class="button-row hierarchy-config-actions">
+              <button id="hierarchyLoadButton" type="button">Carica gerarchia</button>
+              <button id="useInventoryButton" class="ghost" type="button">Apri inventory</button>
+            </div>
+          </section>
+        </aside>
+
+        <section class="panel hierarchy-panel">
+          <div class="panel-title hierarchy-title">
+            <div>
+              <h2>Visualizzazione gerarchica</h2>
+              <p>Recupera i compartment accessibili dal config selezionato e seleziona quello da usare nello scan.</p>
+            </div>
+            <span id="hierarchyCount" class="badge">0</span>
+          </div>
+
+          <div class="hierarchy-actions">
+            <button id="refreshHierarchyButton" type="button">Aggiorna</button>
+            <button id="expandHintButton" class="ghost" type="button" disabled>Nodi cliccabili</button>
+          </div>
+
+          <div id="hierarchyStats" class="hierarchy-stats"></div>
+          <div id="hierarchyMeta" class="job-meta">Carica i compartments per vedere la gerarchia.</div>
+          <div id="compartmentHierarchy" class="compartment-hierarchy">
+            <div class="empty">Nessuna gerarchia caricata.</div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/hierarchy.js"></script>
+  </body>
+</html>

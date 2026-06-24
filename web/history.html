@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Storico cancellazioni - OCI Cleaner Console</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#14766f">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <button id="menuButton" class="menu-button" type="button" aria-label="Apri menu" aria-controls="appMenu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <div>
+          <h1>Storico cancellazioni</h1>
+          <p id="runtimeStatus">Tracciamento locale</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="refreshHistoryButton" class="ghost" type="button">Aggiorna</button>
+        <button id="openInventoryButton" class="ghost" type="button">Inventory</button>
+      </div>
+      <nav id="appMenu" class="app-menu" aria-label="Menu principale" hidden>
+        <button class="menu-item" type="button" data-href="/">Inventory</button>
+        <button class="menu-item" type="button" data-href="/#deletePlanSection">Delete plan</button>
+        <button class="menu-item" type="button" data-href="/hierarchy.html">Gerarchia compartments</button>
+        <button class="menu-item active" type="button">Storico cancellazioni</button>
+        <button class="menu-item" type="button" disabled>Reports</button>
+        <button class="menu-item" type="button" disabled>Settings</button>
+      </nav>
+    </header>
+
+    <main class="page-shell history-page">
+      <section class="history-layout">
+        <section class="panel history-panel">
+          <div class="panel-title history-title">
+            <div>
+              <h2>Cancellazioni eseguite</h2>
+              <p>Job in execute mode salvati localmente.</p>
+            </div>
+            <span id="historyCount" class="badge">0</span>
+          </div>
+
+          <div id="historyMetrics" class="history-metrics"></div>
+
+          <div class="history-toolbar">
+            <label class="search-field">
+              <span>Cerca</span>
+              <input id="historyFilter" autocomplete="off" placeholder="job, compartment, mode, status">
+            </label>
+            <label>
+              <span>Stato</span>
+              <select id="historyStatusFilter">
+                <option value="all">Tutti</option>
+                <option value="completed">Completed</option>
+                <option value="needs_attention">Needs attention</option>
+                <option value="failed">Failed</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="history-table-wrap">
+            <table class="history-table">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Mode</th>
+                  <th>Status</th>
+                  <th>Compartment</th>
+                  <th>Deleted</th>
+                  <th>Failed</th>
+                  <th>Job</th>
+                </tr>
+              </thead>
+              <tbody id="historyRows">
+                <tr>
+                  <td colspan="7" class="empty">Storico non caricato.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <aside class="panel history-detail-panel">
+          <div class="panel-title">
+            <h2>Dettaglio job</h2>
+            <span id="historyDetailStatus" class="badge">nessuno</span>
+          </div>
+          <div id="historyDetail" class="history-detail">
+            Seleziona un job dallo storico.
+          </div>
+          <pre id="historyLog"></pre>
+        </aside>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/history.js"></script>
+  </body>
+</html>
